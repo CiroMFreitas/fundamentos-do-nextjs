@@ -11,7 +11,7 @@ export function FeatureSection() {
                     Simples
                 </span>
 
-                <h2 className="text-gray-100 text-heading-lg">Crie um catálogo de produtos online em poucos minutos</h2>
+                <h2 className="font-sans text-gray-100 text-heading-lg">Crie um catálogo de produtos online em poucos minutos</h2>
             </div>
 
             <div className="flex flex-col gap-2 rounded-lg p-6 bg-gray-500 md:p-12">
@@ -19,7 +19,7 @@ export function FeatureSection() {
                     Prático
                 </span>
 
-                <h2 className="text-gray-100 text-heading-lg">Venda para seu público através de uma plataforma única</h2>
+                <h2 className="font-sans text-gray-100 text-heading-lg">Venda para seu público através de uma plataforma única</h2>
             </div>
 
             <div className="col-span-full flex flex-col gap-2">
