@@ -1,11 +1,8 @@
-import type { NextConfig } from "next";
+import NextConfig from "next";
+import { withContentlayer } from "next-contentlayer";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
   reactStrictMode: true,
 };
 
-export default nextConfig;
+export default withContentlayer(nextConfig);
