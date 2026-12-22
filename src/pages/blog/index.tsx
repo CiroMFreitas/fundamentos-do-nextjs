@@ -1,3 +1,5 @@
+import { Search } from "@/components/search";
+
 export default function BlogPage() {
     return (
         <div className="flex flex-col py-24 flex-grow h-full">
@@ -8,11 +10,13 @@ export default function BlogPage() {
                         <span className="text-body-tag text-cyan-100 w-fit rounded-md text-center md:text-left py-2 px-4 bg-cyan-300">BLOG</span>
 
                         {/* Titulo */}
-                        <h1 className="textp-balance text-start md:text-left text-heading-lg md:text-heading-xl max-w-2xl text-gray-100">Dicas e estratégias para impulsionar se negócio</h1>
+                        <h1 className="text-balance text-start md:text-left text-heading-lg md:text-heading-xl max-w-2xl text-gray-100">Dicas e estratégias para impulsionar se negócio</h1>
                     </div>
+
+                    {/* Search */}
+                    <Search />
                 </div>
             </header>
-            {/* Search */}
 
             {/* Listagem de posts */}
         </div>
