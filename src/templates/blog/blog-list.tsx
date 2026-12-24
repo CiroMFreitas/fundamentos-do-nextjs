@@ -2,6 +2,7 @@ import { Search } from "@/components/search";
 import { useRouter } from "next/router";
 import { PostCard } from "./components/post-card";
 import { PostGridCard } from "./components/post-grid-card";
+import { allPosts } from "contentlayer";
 
 export function BlogList() {
     const router = useRouter();
@@ -9,6 +10,8 @@ export function BlogList() {
     const pageTitle = query
         ? `Resultados de busca para "${query}"`
         : "Dicas e estratégias para impulsionar se negóciog";
+
+    const posts = allPosts;
 
     return (
         <div className="flex flex-col py-24 flex-grow h-full">
@@ -29,17 +32,20 @@ export function BlogList() {
 
             {/* Listagem de posts */}
             <PostGridCard>
-                <PostCard
-                    title="Transformando seu negócio em uma loja virtual"
-                    description="Se você está buscando uma maneira simples e eficaz de vender seus produtos online, o Site.Set é a solução perfeita para você. Criar uma loja virtual de sucesso nunca foi tão fácil. Com nossa plataforma intuitiva, você pode criar um site profissional para sua loja em minutos, sem precisar de conhecimentos técnicos."
-                    image="/assets/primeiro-post.png"
-                    date="20/12/2024"
-                    slug="/transformando"
-                    author={{
-                        name: "Aspen Dokidis",
-                        avatar: "annette-bones.svg"
-                    }}
-                />
+                {posts.map((post) => (
+                    <PostCard
+                        key={post._id}
+                        title={post.title}
+                        description={post.description}
+                        date={new Date(post.date).toLocaleDateString("pt-BR")}
+                        slug={post.slug}
+                        image={post.image}
+                        author={{
+                            name: post.author.name,
+                            avatar: post.author.avatar
+                        }}
+                    />
+                ))}
             </PostGridCard>
         </div>
     )
