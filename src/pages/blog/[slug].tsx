@@ -49,7 +49,7 @@ export default function PostPage() {
                             </h1>
 
                             <Avatar.Container>
-                                <Avatar.Image src={post?.author.avatar ?? ""} alt={post?.author.name ?? ""} />
+                                <Avatar.Image src={post?.author.avatar ?? ""} alt={post?.author.name ?? ""} size="sm" />
                                 <AvatarContent>
                                     <Avatar.Description>
                                         Publicado em <time dateTime={post?.date}>{publishedDate}</time>

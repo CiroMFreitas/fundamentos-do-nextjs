@@ -1,22 +1,31 @@
+import { cn } from "@/lib/utils";
 import Image, { ImageProps } from "next/image";
 
-type AvatarImageProps = ImageProps;
+type AvatarSize = "xs" | "sm";
+
+type AvatarImageProps = Omit<ImageProps, "height" | "width"> & {
+    size?: AvatarSize;
+};
+
+const avatarSize = {
+    xs: "h-5 w-5",
+    sm: "h-9 w-9"
+}
 
 export function AvatarImage({
     src,
     alt,
-    width = 40,
-    height = 40,
+    size = "xs",
     ...props
 }: AvatarImageProps) {
     return (
-        <Image
-            className="w-10 h-10 rounded-full"
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            {...props}
-        />
+        <div className={cn("relative overflow-hidden rounded-full bordewr-blue-200 border-[1px]", avatarSize[size])}>
+            <Image
+                src={src}
+                alt={alt}
+                fill
+                {...props}
+            />
+        </div>
     );
 }
