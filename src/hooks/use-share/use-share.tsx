@@ -1,21 +1,28 @@
+import { Link2 } from 'lucide-react';
 import { useCallback, useMemo } from "react";
 import { ShareConfig, SOCIAL_PROVIDERS, SocialProvider } from "./social-providers";
+import { useClipboard } from "../use-clipboard";
 
 type UseShareConfig = ShareConfig & {
     clipboardTimeout?: number;
 }
 
 export const useShare = ({ url, title, text, clipboardTimeout = 2000 }: UseShareConfig) => {
+    const { isCopied, handleCopy } = useClipboard({ timeout: clipboardTimeout });
+
     const shareConfig = useMemo(() => ({
         url,
         ...(title && { title }),
         ...(text && { text }),
     }), [url, title, text]);
 
-    const share = useCallback((provider: SocialProvider) => {
+    const share = useCallback(async (provider: SocialProvider) => {
         try {
-            const providerConfig = SOCIAL_PROVIDERS[provider];
+            if (provider === "clipboard") {
+                return await handleCopy(url);
+            }
 
+            const providerConfig = SOCIAL_PROVIDERS[provider];
             if (!providerConfig) {
                 throw new Error(`Provider não suportado: ${provider}`);
             }
@@ -28,7 +35,7 @@ export const useShare = ({ url, title, text, clipboardTimeout = 2000 }: UseShare
             console.error(error);
             return false;
         }
-    }, [shareConfig]);
+    }, [shareConfig, handleCopy, url]);
 
     const shareButtons = useMemo(() => [
         ...Object.entries(SOCIAL_PROVIDERS).map(([key, provider]) => ({
@@ -36,8 +43,14 @@ export const useShare = ({ url, title, text, clipboardTimeout = 2000 }: UseShare
             name: provider.name,
             icon: provider.icon,
             action: () => share(key as SocialProvider)
-        }))
-    ], [share]);
+        })),
+        {
+            provider: "clipboard",
+            name: isCopied ? "Link Copiado" : "Copiar Link",
+            icon: <Link2 className="w-4 h-4" />,
+            action: () => share("clipboard")
+        }
+    ], [isCopied, share]);
 
     return { shareButtons };
 };
