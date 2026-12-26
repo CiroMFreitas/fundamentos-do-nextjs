@@ -4,7 +4,9 @@ export type ShareConfig = {
     url: string;
     title?: string;
     text?: string;
-}
+};
+
+export type SocialProvider = keyof typeof SOCIAL_PROVIDERS;
 
 export const SOCIAL_PROVIDERS = {
     linkedin: {
@@ -26,5 +28,10 @@ export const SOCIAL_PROVIDERS = {
         name: "Twitter",
         icon: <Link className="w-4 h-4" />,
         shareUrl: (config: ShareConfig) => `https://twitter.com/intent/tweet?url=${encodeURIComponent(config.url)}&text=${encodeURIComponent(config.title || '')}`
+    },
+    threads: {
+        name: "Threads",
+        icon: <Link className="w-4 h-4" />,
+        shareUrl: (config: ShareConfig) => `https://www.threads.net/share?url=${encodeURIComponent(config.url)}&text=${encodeURIComponent(config.title || '')}`
     }
 }
