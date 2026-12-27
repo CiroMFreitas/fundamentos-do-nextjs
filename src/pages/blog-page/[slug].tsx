@@ -1,5 +1,3 @@
-"use client"
-
 import Post, { PostPageProps } from "@/templates/blog/post-page";
 import { allPosts } from "contentlayer";
 import { GetStaticPaths, GetStaticProps } from "next";
