@@ -4,17 +4,19 @@ import { Markdown } from "@/components/markdown";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { useShare } from "@/hooks";
-import { allPosts } from "contentlayer";
+import { type Post } from "contentlayer";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/router";
 
-export default function Post() {
-    const router = useRouter();
-    const slug = router.query.slug as string ?? "";
-    const post = allPosts.find((p) => p.slug.toLocaleLowerCase() === slug.toLocaleLowerCase());
+export type PostPageProps = {
+    post: Post;
+};
+
+export default function Post({
+    post
+}: PostPageProps) {
     const publishedDate = new Date(post?.date ?? "").toLocaleDateString("pt-BR");
-    const postUrl = `https://site.set/blog/${slug}`;
+    const postUrl = `https://site.set/blog/${post?.slug}`;
 
     const { shareButtons } = useShare({
         url: postUrl,
