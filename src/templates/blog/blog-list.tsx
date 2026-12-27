@@ -2,18 +2,24 @@ import { Search } from "@/components/search";
 import { useRouter } from "next/router";
 import { PostCard } from "./components/post-card";
 import { PostGridCard } from "./components/post-grid-card";
-import { allPosts } from "contentlayer";
+import { Post } from "contentlayer";
 import { Inbox } from "lucide-react";
 
-export function BlogList() {
+export type BlogListProps = {
+    posts: Post[];
+}
+
+export function BlogList({
+    posts
+}: BlogListProps) {
     const router = useRouter();
     const query = router.query.q as string;
     const pageTitle = query
         ? `Resultados de busca para "${query}"`
         : "Dicas e estratégias para impulsionar se negóciog";
 
-    const posts = query ? allPosts.filter(post => post.title.toLowerCase().includes(query.toLowerCase())) : allPosts;
-    const hasPosts = posts.length > 0;
+    const postsList = query ? posts.filter(post => post.title.toLowerCase().includes(query.toLowerCase())) : posts;
+    const hasPosts = postsList.length > 0;
 
     return (
         <div className="flex flex-col py-24 flex-grow h-full">
@@ -35,7 +41,7 @@ export function BlogList() {
             {/* Listagem de posts */}
             {hasPosts && (
                 <PostGridCard>
-                    {posts.map((post) => (
+                    {postsList.map((post) => (
                         <PostCard
                             key={post._id}
                             title={post.title}
