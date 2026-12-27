@@ -15,7 +15,7 @@ export const metadata: Metadata = {
         images: [
             {
                 url: "* tem que ser a url da imagem na produção *",
-                width: 600,
+                width: 800,
                 height: 600,
                 alt: "Site.Set"
             }

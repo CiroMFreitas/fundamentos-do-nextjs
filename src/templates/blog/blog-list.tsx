@@ -18,7 +18,7 @@ export function BlogList({
     const query = searchParams?.get("q") as string ?? "";
     const pageTitle = query
         ? `Resultados de busca para "${query}"`
-        : "Dicas e estratégias para impulsionar se negóciog";
+        : "Dicas e estratégias para impulsionar se negócio";
 
     const postsList = query ? posts.filter(post => post.title.toLowerCase().includes(query.toLowerCase())) : posts;
     const hasPosts = postsList.length > 0;
